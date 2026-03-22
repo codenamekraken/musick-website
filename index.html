@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVE SAFETY DEMO - ESP32 Audio & GPS Stream</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎧 LIVE SAFETY DEMO</h1>
+            <p>ESP32 Audio & GPS Real-time Streaming</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Connection Panel -->
+            <div class="panel connection-panel">
+                <h2>📡 Connection Settings</h2>
+                <div class="form-group">
+                    <label for="esp32-ip">ESP32 IP Address:</label>
+                    <input 
+                        type="text" 
+                        id="esp32-ip" 
+                        placeholder="192.168.1.100" 
+                        value="192.168.1.100"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="ws-port">WebSocket Port:</label>
+                    <input 
+                        type="number" 
+                        id="ws-port" 
+                        value="81" 
+                        min="1" 
+                        max="65535"
+                    >
+                </div>
+                <div class="button-group">
+                    <button id="connect-btn" class="btn btn-primary" onclick="connectToESP32()">
+                        🔗 Connect
+                    </button>
+                    <button id="disconnect-btn" class="btn btn-secondary" onclick="disconnectFromESP32()" disabled>
+                        🔌 Disconnect
+                    </button>
+                </div>
+                <div id="connection-status" class="status">
+                    Status: <span id="status-indicator">●</span> <span id="status-text">Disconnected</span>
+                </div>
+            </div>
+
+            <!-- Audio Control Panel -->
+            <div class="panel audio-panel">
+                <h2>🎤 Audio Control</h2>
+                <div class="button-group">
+                    <button id="start-audio-btn" class="btn btn-success" onclick="startAudio()" disabled>
+                        ▶ START AUDIO
+                    </button>
+                    <button id="stop-audio-btn" class="btn btn-danger" onclick="stopAudio()" disabled>
+                        ⏹ STOP AUDIO
+                    </button>
+                </div>
+                <div class="audio-visualizer">
+                    <canvas id="canvas" width="400" height="100"></canvas>
+                </div>
+                <div class="volume-control">
+                    <label for="volume">Volume:</label>
+                    <input type="range" id="volume" min="0" max="100" value="70" onchange="setVolume(this.value)">
+                    <span id="volume-value">70%</span>
+                </div>
+            </div>
+
+            <!-- GPS Panel -->
+            <div class="panel gps-panel">
+                <h2>📍 GPS Data</h2>
+                <div class="gps-grid">
+                    <div class="gps-item">
+                        <div class="gps-label">Latitude</div>
+                        <div id="gps-lat" class="gps-value">--</div>
+                    </div>
+                    <div class="gps-item">
+                        <div class="gps-label">Longitude</div>
+                        <div id="gps-lng" class="gps-value">--</div>
+                    </div>
+                    <div class="gps-item">
+                        <div class="gps-label">Satellites</div>
+                        <div id="gps-sats" class="gps-value">0</div>
+                    </div>
+                    <div class="gps-item">
+                        <div class="gps-label">GPS Fix</div>
+                        <div id="gps-fix" class="gps-value">NO</div>
+                    </div>
+                </div>
+                <div class="map-button">
+                    <button id="open-map-btn" class="btn btn-info" onclick="openGoogleMaps()" disabled>
+                        🗺 Open in Google Maps
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logs Panel -->
+            <div class="panel logs-panel">
+                <h2>📋 Logs</h2>
+                <div id="logs" class="logs-container"></div>
+                <button class="btn btn-secondary" onclick="clearLogs()">Clear Logs</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for ESP32 | Netlify Deployment Ready</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
